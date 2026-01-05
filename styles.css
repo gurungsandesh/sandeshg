@@ -1,0 +1,235 @@
+:root {
+  --bg: #0b0c0f;
+  --bg-soft: #0f1116;
+  --text: #e6e8ee;
+  --muted: #9aa3b2;
+  --line: rgba(255, 255, 255, 0.06);
+  --accent: #c9d4ff;
+  --maxw: 880px;
+  --radius: 14px;
+}
+
+/* Light theme overrides (applied when html has data-theme="light") */
+html[data-theme="light"] {
+  --bg: #f7f8fb;
+  --bg-soft: #ffffff;
+  --text: #0f1116;
+  --muted: #5b6472;
+  --line: rgba(0, 0, 0, 0.08);
+  --accent: #2f55ff;
+}
+
+/* Light mode background tweak */
+html[data-theme="light"] body {
+  background: radial-gradient(1200px 800px at 50% -10%, #ffffff, var(--bg));
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  background: radial-gradient(1200px 800px at 50% -10%, #121522, var(--bg));
+  color: var(--text);
+  letter-spacing: 0.1px;
+}
+
+/* Nav */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px;
+  background: linear-gradient(
+    to bottom,
+    rgba(11, 12, 15, 0.9),
+    rgba(11, 12, 15, 0.4),
+    transparent
+  );
+  backdrop-filter: blur(6px);
+}
+
+html[data-theme="light"] .nav {
+  background: none;
+}
+
+.nav__home {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  padding: 8px;
+  border-radius: 999px;
+  transition: 0.2s ease;
+}
+.nav__home:hover {
+  color: var(--text);
+  background: var(--bg-soft);
+}
+
+.nav__links {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-size: 14px;
+}
+.nav__links a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 6px 8px;
+  border-radius: 8px;
+  transition: 0.2s ease;
+}
+.nav__links a:hover {
+  color: var(--text);
+  background: var(--bg-soft);
+}
+.nav__links a.active {
+  color: var(--text);
+}
+
+.theme-toggle {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  padding: 6px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Layout */
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 36px 20px 60px;
+}
+
+/* Hero */
+.hero {
+  text-align: center;
+  padding: 48px 12px 40px;
+}
+.hero__avatar {
+  width: 74px;
+  height: 74px;
+  border-radius: 999px;
+  background: #111;
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+.hero__title {
+  margin: 14px 0 8px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+.hero__subtitle {
+  margin: 0 auto;
+  max-width: 480px;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+/* Lists */
+.list-section {
+  margin-top: 26px;
+  padding-top: 8px;
+}
+.list-section__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 12px 0;
+}
+.list-section__header h2 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+}
+.small-link {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13px;
+}
+.small-link:hover {
+  color: var(--text);
+}
+
+.item-list {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0 0;
+  border-top: 1px solid var(--line);
+}
+.item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  padding: 12px 2px;
+  border-bottom: 1px solid var(--line);
+  align-items: center;
+}
+.item a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 14.5px;
+}
+.item a:hover {
+  text-decoration: underline;
+}
+.item__date {
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* Footer */
+.footer {
+  margin-top: 48px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+.footer a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.footer a:hover {
+  color: var(--text);
+}
+.dot {
+  opacity: 0.5;
+}
+
+/* Responsive */
+@media (max-width: 560px) {
+  .nav__links {
+    gap: 6px;
+  }
+  .nav__links a {
+    padding: 6px;
+  }
+  .item {
+    grid-template-columns: 1fr;
+  }
+  .item__date {
+    order: -1;
+  }
+}
